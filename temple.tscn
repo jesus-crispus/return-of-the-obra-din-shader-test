@@ -1,0 +1,118 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqq0lnl2dup87"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_vk100"]
+size = Vector3(11, 3, 11)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7a2ri"]
+height = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_5eyw8"]
+size = Vector3(10, 1, 10)
+
+[node name="temple" type="Node3D"]
+
+[node name="roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mesh = SubResource("PrismMesh_vk100")
+
+[node name="pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+
+[node name="base" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5eyw8")
+
+[node name="pole2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, -3)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, -1)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 1)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 3)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 3)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, 1)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -1)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -3)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
+
+[node name="pole20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -5)
+mesh = SubResource("CylinderMesh_7a2ri")
+skeleton = NodePath("../pole")
