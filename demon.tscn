@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://h7s8d1sskn0i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1h56p"]
+albedo_color = Color(0, 0, 1, 1)
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dv6x7"]
+material = SubResource("StandardMaterial3D_1h56p")
+radius = 2.5
+height = 5.0
+
+[sub_resource type="GDScript" id="GDScript_1h56p"]
+script/source = "extends MeshInstance3D
+
+@export var player : CharacterBody3D
+@export var move_speed : float;
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	
+	var move_dir : Vector3 = player.position * self.transform
+	
+	move_dir = Vector3(move_dir.x,0,move_dir.z).normalized()
+	
+	position += move_dir * move_speed * delta;
+"
+
+[node name="demon" type="MeshInstance3D" unique_id=1293444034]
+mesh = SubResource("SphereMesh_dv6x7")
+script = SubResource("GDScript_1h56p")
+move_speed = 2.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1781083836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2617764, 0)
+light_color = Color(0, 0, 1, 1)
+light_energy = 16.0
+shadow_blur = 10.0
+omni_range = 53.413

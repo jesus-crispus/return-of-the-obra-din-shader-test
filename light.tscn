@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://37c36ujkr6f6"]
+
+[ext_resource type="Script" uid="uid://c2wi5ri8vm3ya" path="res://light.gd" id="1_hdgcg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eaa0b"]
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 4.71
+
+[sub_resource type="SphereMesh" id="SphereMesh_hdgcg"]
+material = SubResource("StandardMaterial3D_eaa0b")
+
+[node name="Node3D" type="MeshInstance3D" unique_id=385945474]
+mesh = SubResource("SphereMesh_hdgcg")
+script = ExtResource("1_hdgcg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=976164297]
+light_color = Color(1, 1, 0, 1)
+light_energy = 16.0
+shadow_enabled = true
+omni_range = 30.0

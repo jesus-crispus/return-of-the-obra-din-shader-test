@@ -11,11 +11,11 @@ uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_n
 
 void fragment() {
     COLOR = textureLod(screen_texture, SCREEN_UV, 0.0);
+	float darknes = COLOR.b;
 	
-	vec3 brightnes_vec = textureLod(bayer_texture, SCREEN_UV * ( (1.0/SCREEN_PIXEL_SIZE) / bayer_texture_size), 0.0).rgb;
-	float brightness_threshold = (brightnes_vec.r + brightnes_vec.g + brightnes_vec.b);
+	float brightness_threshold = textureLod(bayer_texture, SCREEN_UV * ( (1.0/SCREEN_PIXEL_SIZE) / bayer_texture_size), 0.0).r;;
 	
-	float brightnes = (COLOR.r + COLOR.g + COLOR.b);
+	float brightnes = (COLOR.r + COLOR.g)/2.0;
 	
 	if (brightnes > brightness_threshold) {
 	COLOR = bright_color;
@@ -24,7 +24,9 @@ void fragment() {
 		COLOR = dark_color;
 		
 	}
-	
+	if (darknes > brightness_threshold) {
+	COLOR = dark_color;
+	}
 
 	//COLOR.rgb = textureLod(bayer_texture, SCREEN_UV * ( screen_size / bayer_texture_size) , 0.0).rgb;
 	
