@@ -13,16 +13,20 @@ point_count = 2
 
 [node name="player" type="CharacterBody3D" unique_id=523218744]
 script = ExtResource("1_4flbx")
-acceleration = 10.0
+acceleration_speed = 8.795
+deceleration_speed = 1.34
 acceleration_curve = SubResource("Curve_onrkg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1448053019]
+visible = false
 mesh = SubResource("CapsuleMesh_sh265")
 
 [node name="head" type="Node3D" parent="." unique_id=1809939778]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("2_onrkg")
+head_bob_multiplier = 35.12
+head_bob_speed_y = 8.21
 
 [node name="Camera" type="Camera3D" parent="head" unique_id=683108120]
 unique_name_in_owner = true

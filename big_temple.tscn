@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://b763onrmhctvk"]
+
+[ext_resource type="Material" uid="uid://bl24fnv5fhui8" path="res://material/temple.tres" id="1_plt8v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4b7my"]
+size = Vector3(1, 5, 1)
+
+[sub_resource type="Shader" id="Shader_3o10g"]
+code = "shader_type spatial;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+	if (VERTEX.y > 0.0) {
+		VERTEX.x = 0.0;
+		VERTEX.z = 0.0;
+	}
+	
+
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+	//ALBEDO.b = 0.0;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the material.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k2m6k"]
+render_priority = 0
+shader = SubResource("Shader_3o10g")
+
+[sub_resource type="BoxMesh" id="BoxMesh_e1sfa"]
+material = SubResource("ShaderMaterial_k2m6k")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plt8v"]
+size = Vector3(4, 2, 6)
+
+[sub_resource type="PrismMesh" id="PrismMesh_6q0e3"]
+size = Vector3(4, 2, 6)
+
+[sub_resource type="PrismMesh" id="PrismMesh_4b7my"]
+size = Vector3(4.4, 2.2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3o10g"]
+size = Vector3(4.4, 2, 0.5)
+
+[node name="big_temple" type="StaticBody3D" unique_id=867902005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1407548068]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 3.6555529, 10.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_4b7my")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1737995413]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 21.155552, 10.666667)
+mesh = SubResource("BoxMesh_e1sfa")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1158426265]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -3.8444474, -4.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_plt8v")
+skeleton = NodePath("../MeshInstance3D3")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=100640884]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, -4.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_6q0e3")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=104087120]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, -4.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1414240042]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, 0.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1288667225]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, 5.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=2052051059]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, 10.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="." unique_id=191610319]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, -9.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="." unique_id=1130899476]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, -14.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="." unique_id=1034803929]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 6.155553, -19.333332)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("PrismMesh_4b7my")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="." unique_id=1043751501]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, -19.333332)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="." unique_id=1999349946]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, -14.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="." unique_id=1353139842]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, -9.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="." unique_id=899673844]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, -4.333333)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="." unique_id=1728497670]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, 0.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="." unique_id=1062611923]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, 5.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="." unique_id=1757317316]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -4.344447, 10.666667)
+material_override = ExtResource("1_plt8v")
+mesh = SubResource("BoxMesh_3o10g")

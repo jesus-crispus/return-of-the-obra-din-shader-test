@@ -2,6 +2,7 @@ shader_type canvas_item;
 
 uniform vec4 bright_color : source_color;
 uniform vec4 dark_color : source_color;
+uniform vec4 debug_color : source_color;
 
 uniform sampler2D bayer_texture : repeat_enable,filter_linear;
 uniform vec2 bayer_texture_size;
@@ -25,7 +26,7 @@ void fragment() {
 		
 	}
 	if (darknes > brightness_threshold) {
-	COLOR = dark_color;
+	COLOR = debug_color;
 	}
 
 	//COLOR.rgb = textureLod(bayer_texture, SCREEN_UV * ( screen_size / bayer_texture_size) , 0.0).rgb;

@@ -1,5 +1,10 @@
 extends Node3D
 
+
+
+@export var head_bob_multiplier : float
+@export var head_bob_max_amount : float
+@export var head_bob_speed_y : float
 #camera varieble
 var mouse_sensitivity_x: float = 0.05
 var mouse_sensitivity_y: float = 0.05
@@ -23,6 +28,10 @@ func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
 
+func _process(delta: float) -> void:
+	
+	camera_bounce()
+
 
 func _input(event: InputEvent):
 	if event is InputEventMouseMotion:
@@ -37,5 +46,18 @@ func _input(event: InputEvent):
 		self.rotation_degrees.y = y_axis
 		
 		
-		#temp_x_axis = deg_to_rad(x_axis)
-		#temp_y_axis = y_axis
+
+
+func camera_bounce():
+	var time : float = Time.get_ticks_msec() 
+	time = time / 1000
+	print("time : ",time)
+	
+	var head_bob_amont : float = sin(time * head_bob_speed_y)
+	var velocity = abs($"..".velocity.length())
+	print(velocity)
+	head_bob_amont *= velocity
+	head_bob_amont /= head_bob_multiplier
+	position.y = 0.5 + head_bob_amont
+	position.x = head_bob_amont / 2
+	print("head_bob_amont : ",head_bob_amont)
