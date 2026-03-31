@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cyjdp807uisf"]
+[gd_scene format=3 uid="uid://cyjdp807uisf"]
 
-[ext_resource type="PackedScene" uid="uid://bvi1ynnct0ash" path="res://world.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bnnwlhl2uvwcl" path="res://main_menue.tscn" id="1_ig7tw"]
 
-[node name="main" type="Node"]
+[node name="main" type="Node" unique_id=1455008664]
 
-[node name="world" parent="." instance=ExtResource("1_ig7tw")]
+[node name="main_menue" parent="." unique_id=2128508007 instance=ExtResource("1_ig7tw")]

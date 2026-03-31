@@ -22,6 +22,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if demon == null:
+		return
 	var distance_to_deamon = position.distance_to(demon.position)
 	
 	

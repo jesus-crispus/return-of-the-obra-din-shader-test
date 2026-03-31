@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ckig4j3qsh5no"]
+
+[ext_resource type="Script" uid="uid://cbmxr8xt7dw1p" path="res://transition_effect/transition_effect.gd" id="1_v760u"]
+[ext_resource type="Shader" uid="uid://c6jffpjtwjyx2" path="res://transition_effect/transition_effect.gdshader" id="2_a3rs2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hygtl"]
+shader = ExtResource("2_a3rs2")
+shader_parameter/transition_time = 0.0
+shader_parameter/transition_start_time = 0.0
+shader_parameter/reverse = false
+
+[node name="transition_effect" type="CanvasLayer" unique_id=221787366]
+layer = 2
+script = ExtResource("1_v760u")
+transition_time = 5.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1864771907]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_hygtl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

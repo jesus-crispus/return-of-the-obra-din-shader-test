@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://4k1wgnr1s3q2"]
+
+[sub_resource type="SystemFont" id="SystemFont_2opm6"]
+font_names = PackedStringArray("Algerian")
+
+[resource]
+base_font = SubResource("SystemFont_2opm6")

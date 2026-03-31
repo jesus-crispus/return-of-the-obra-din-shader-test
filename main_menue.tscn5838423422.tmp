@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bnnwlhl2uvwcl"]
+
+[ext_resource type="Script" uid="uid://kiglwvyoc70g" path="res://main_menue.gd" id="1_kfeh0"]
+[ext_resource type="Theme" uid="uid://jqk7ou6eq5ca" path="res://material/main_theam.tres" id="1_ldtmt"]
+[ext_resource type="Shader" uid="uid://svoasrrmgxkt" path="res://test.gdshader" id="2_ms0q7"]
+[ext_resource type="PackedScene" uid="uid://37c36ujkr6f6" path="res://light.tscn" id="3_6jjk0"]
+[ext_resource type="PackedScene" uid="uid://b763onrmhctvk" path="res://big_temple.tscn" id="4_7k14n"]
+[ext_resource type="PackedScene" uid="uid://ckig4j3qsh5no" path="res://transition_effect/transition_effect.tscn" id="6_yf64j"]
+
+[sub_resource type="Environment" id="Environment_ldtmt"]
+background_mode = 1
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
+domain_warp_enabled = true
+domain_warp_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ms0q7"]
+noise = SubResource("FastNoiseLite_dwbse")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwbse"]
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_ms0q7")
+uv1_scale = Vector3(98.36, 98.36, 98.36)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6jjk0"]
+lightmap_size_hint = Vector2i(5002, 5002)
+material = SubResource("StandardMaterial3D_dwbse")
+size = Vector2(1000, 1000)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tlwt5"]
+load_path = "res://.godot/imported/bayer_4x4.png-957b33314f7c2e7532d46ff12dfc0f88.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6jjk0"]
+shader = ExtResource("2_ms0q7")
+shader_parameter/bright_color = Color(1, 1, 1, 1)
+shader_parameter/dark_color = Color(0, 0, 0, 1)
+shader_parameter/debug_color = Color(0, 0, 0, 1)
+shader_parameter/bayer_texture = SubResource("CompressedTexture2D_tlwt5")
+shader_parameter/bayer_texture_size = Vector2(4, 4)
+
+[sub_resource type="GDScript" id="GDScript_7k14n"]
+script/source = "extends Camera3D
+
+@export var zoom_distance : float
+@export var zoom_time : float
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	var time : float = Time.get_ticks_msec()
+	time /= 1000
+	position.z =  -lerpf(0,zoom_distance,time/zoom_time)
+"
+
+[node name="main_menue" type="Node" unique_id=2128508007]
+script = ExtResource("1_kfeh0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=420239046]
+environment = SubResource("Environment_ldtmt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1444209134]
+
+[node name="Container" type="AspectRatioContainer" parent="CanvasLayer" unique_id=34040710]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ldtmt")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Container" unique_id=1815844427]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Container" unique_id=129924574]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/Container/VBoxContainer" unique_id=1623650572]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "test"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Container/VBoxContainer" unique_id=1313847472]
+layout_mode = 2
+text = "Start"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Container/VBoxContainer" unique_id=1830145602]
+layout_mode = 2
+text = "gunnar"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=92113990]
+mesh = SubResource("PlaneMesh_6jjk0")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=501848045]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=1817706333]
+material = SubResource("ShaderMaterial_6jjk0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="light" parent="." unique_id=976164297 instance=ExtResource("3_6jjk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8630466, 7.542109, -2.9520164)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1820949601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.867, 5.869, 0)
+script = SubResource("GDScript_7k14n")
+zoom_distance = 10.0
+zoom_time = 200.0
+
+[node name="big_temple" parent="." unique_id=867902005 instance=ExtResource("4_7k14n")]
+transform = Transform3D(0.31465518, 0, -0.94920605, 0, 1, 0, 0.94920605, 0, 0.31465518, -4.627632, 8, -45.233414)
+
+[node name="transition_effect" parent="." unique_id=221787366 instance=ExtResource("6_yf64j")]
+unique_name_in_owner = true
+
+[connection signal="button_up" from="CanvasLayer/Container/VBoxContainer/StartButton" to="." method="start_game"]
