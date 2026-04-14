@@ -105,7 +105,7 @@ text = "gunnar"
 mesh = SubResource("PlaneMesh_6jjk0")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=501848045]
-layer = 3
+layer = 4
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=1817706333]
 material = SubResource("ShaderMaterial_6jjk0")
@@ -115,6 +115,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="transition_effect" parent="." unique_id=221787366 instance=ExtResource("6_yf64j")]
+unique_name_in_owner = true
+layer = 6
 
 [node name="light" parent="." unique_id=976164297 instance=ExtResource("3_6jjk0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8630466, 7.542109, -2.9520164)
@@ -127,9 +131,6 @@ zoom_time = 200.0
 
 [node name="big_temple" parent="." unique_id=867902005 instance=ExtResource("4_7k14n")]
 transform = Transform3D(0.31465518, 0, -0.94920605, 0, 1, 0, 0.94920605, 0, 0.31465518, -4.627632, 8, -45.233414)
-
-[node name="transition_effect" parent="." unique_id=221787366 instance=ExtResource("6_yf64j")]
-unique_name_in_owner = true
 
 [connection signal="button_up" from="CanvasLayer/Container/VBoxContainer/StartButton" to="." method="start_game"]
 [connection signal="finished" from="transition_effect" to="." method="transition_finished"]
