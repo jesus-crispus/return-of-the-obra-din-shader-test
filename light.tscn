@@ -15,6 +15,7 @@ emission_energy_multiplier = 4.71
 material = SubResource("StandardMaterial3D_eaa0b")
 
 [node name="light" type="OmniLight3D" unique_id=976164297]
+process_priority = 1
 light_color = Color(1, 1, 0, 1)
 light_energy = 3.0
 shadow_enabled = true
@@ -26,4 +27,5 @@ distance_curve = SubResource("Curve_hdgcg")
 
 [node name="mesh" type="MeshInstance3D" parent="." unique_id=385945474]
 unique_name_in_owner = true
+layers = 2
 mesh = SubResource("SphereMesh_hdgcg")

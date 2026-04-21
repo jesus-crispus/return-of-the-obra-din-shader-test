@@ -15,11 +15,8 @@ void fragment() {
 	if ( transition_start_time != 0.0) {
 		float alpha = abs(TIME - transition_start_time) / transition_time;
 		//clamp(alpha )
-		COLOR.rgb = COLOR.rgb * (reversed - alpha); //abs seams good here
-		if ( alpha > 1.0) {
+		COLOR.rgb = COLOR.rgb * abs(reversed - alpha); //abs seams good here
 
-		COLOR.r = 100.0; //abs seams good here
-	}
 	}
 }
 
