@@ -18,7 +18,7 @@ script/source = "extends MeshInstance3D
 var player : CharacterBody3D
 @export var move_speed : float;
 @export var agro_range : float;
-var is_awake : bool = false
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -27,23 +27,24 @@ func _ready() -> void:
 	player = main.player
 	main.ad_demon(self)
 	print(\"self.name\")
+	self.process_mode = Node.PROCESS_MODE_DISABLED
+	self.hide()
 
 
 
 
-func on_awaken():
-	is_awake = true
-	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if is_awake:
-		if player.position.distance_to(position) < agro_range:
-			var move_dir : Vector3 = player.position * self.transform
-			
-			move_dir = Vector3(move_dir.x,0,move_dir.z).normalized()
-			
-			position += move_dir * move_speed * delta;
+	
+	
+	
+	if player.position.distance_to(position) < agro_range:
+		var move_dir : Vector3 = player.position * self.transform
+		
+		move_dir = Vector3(move_dir.x,0,move_dir.z).normalized()
+		
+		position += move_dir * move_speed * delta;
 "
 
 [node name="demon" type="MeshInstance3D" unique_id=1293444034]

@@ -11,3 +11,10 @@ func ad_demon( demon : MeshInstance3D):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func activate_demons():
+	
+	
+	for i in range(deamon_list.size()):
+		deamon_list[i].process_mode = Node.PROCESS_MODE_INHERIT
+		deamon_list[i].show()

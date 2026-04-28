@@ -8,6 +8,7 @@ shader = ExtResource("2_a3rs2")
 shader_parameter/transition_time = 0.0
 shader_parameter/transition_start_time = 0.0
 shader_parameter/reversed = 1.0
+shader_parameter/offset_time = 0.0
 
 [node name="transition_effect" type="CanvasLayer" unique_id=221787366]
 layer = 2

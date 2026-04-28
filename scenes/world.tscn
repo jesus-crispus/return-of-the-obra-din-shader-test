@@ -47,19 +47,28 @@ size = Vector2(1000, 1000)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_036b0"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7r4gi"]
+emission_shape_offset = Vector3(0, -2.45, 0)
+emission_shape_scale = Vector3(4, 1, 4)
 direction = Vector3(0, 1, 0)
-initial_velocity_min = 49.649998
+initial_velocity_min = 17.619999
 initial_velocity_max = 49.649998
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7r4gi"]
-albedo_color = Color(1, 1, 0, 1)
+albedo_color = Color(0.47058824, 0.47058824, 0, 1)
 emission_enabled = true
 emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 16.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_w7kh3"]
+[sub_resource type="SphereMesh" id="SphereMesh_4mrxx"]
 material = SubResource("StandardMaterial3D_7r4gi")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w7kh3"]
+emission_shape_offset = Vector3(0, -1, 0)
+emission_shape_scale = Vector3(4, 1, 4)
 direction = Vector3(0, 1, 0)
 initial_velocity_min = 67.38
 initial_velocity_max = 67.38
@@ -72,6 +81,8 @@ emission_energy_multiplier = 16.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_q5onr"]
 material = SubResource("StandardMaterial3D_e3hyu")
+radius = 0.2
+height = 0.4
 
 [sub_resource type="Gradient" id="Gradient_4mrxx"]
 offsets = PackedFloat32Array(0, 0.67142856, 1)
@@ -125,12 +136,14 @@ func _process(delta: float) -> void:
 			one_time = true
 			$Timer.start()
 			%start_particles.emitting = true
+			%particle_rain.emitting = false
 
 
 func _on_timer_timeout() -> void:
 	pass # Replace with function body.
 	%start_particles.emitting = false
 	%start_particle_end.emitting = true
+	main.activate_demons()
 	self.queue_free()
 "
 
@@ -150,6 +163,8 @@ point_count = 2
 curve = SubResource("Curve_4mrxx")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4mrxx"]
+emission_shape_offset = Vector3(0, -1, 0)
+emission_shape_scale = Vector3(4, 1, 4)
 emission_shape = 1
 emission_sphere_radius = 1.0
 gravity = Vector3(0, -34.095, 0)
@@ -185,15 +200,99 @@ shadow_enabled = true
 [node name="temple" parent="." unique_id=1525817361 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
 
+[node name="temple3" parent="." unique_id=1130817894 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.87323695, 0, -0.48729584, 0, 1, 0, 0.48729584, 0, 0.87323695, 50.430637, 0, 26.769896)
+
+[node name="temple4" parent="." unique_id=1132311700 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.36588416, 0, -0.9306604, 0, 1, 0, 0.9306604, 0, 0.36588416, -38.57008, 0, 77.00521)
+
+[node name="temple5" parent="." unique_id=864537434 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.84577435, 0, 0.5335408, 0, 1, 0, -0.5335408, 0, 0.84577435, -38.57008, 0, 122.09641)
+
+[node name="temple6" parent="." unique_id=363133582 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9156556, 0, -0.40196368, 0, 1, 0, 0.40196368, 0, 0.9156556, 32.956562, 0, 122.09641)
+
+[node name="temple7" parent="." unique_id=2145808960 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9156556, 0, -0.40196368, 0, 1, 0, 0.40196368, 0, 0.9156556, -3.498127, 0, 86.05767)
+
+[node name="temple8" parent="." unique_id=2085372886 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.41288176, 0, 0.9107846, 0, 1, 0, -0.9107846, 0, 0.41288176, -3.498127, 0, 159.89008)
+
+[node name="temple9" parent="." unique_id=1233132760 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.6391302, 0, 0.7690985, 0, 1, 0, -0.7690985, 0, 0.6391302, 30.592846, 0, 159.89008)
+
+[node name="temple10" parent="." unique_id=405361173 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.94192857, 0, -0.33581313, 0, 1, 0, 0.33581313, 0, 0.94192857, 3.4451408, 0, 54.060364)
+
+[node name="temple14" parent="." unique_id=137183994 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.94192857, 0, -0.33581313, 0, 1, 0, 0.33581313, 0, 0.94192857, 81.2021, 0, 54.060364)
+
+[node name="temple15" parent="." unique_id=464894184 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9443131, 0, 0.329048, 0, 1, 0, -0.329048, 0, 0.9443131, 81.2021, 0, -44.646347)
+
+[node name="temple16" parent="." unique_id=1397076206 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.19587764, 0, 0.9806283, 0, 1, 0, -0.9806283, 0, 0.19587764, 81.2021, 0, -115.07277)
+
+[node name="temple17" parent="." unique_id=1715077448 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.78455997, 0, 0.62005305, 0, 1, 0, -0.62005305, 0, 0.78455997, 34.74076, 0, -91.065605)
+
+[node name="temple18" parent="." unique_id=629664751 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9829161, -0.09293273, -0.15887043, 0.111830324, 0.9871131, 0.11446227, 0.14618574, -0.1302733, 0.98064196, 141.27606, -0.3517084, -91.065605)
+
+[node name="temple19" parent="." unique_id=2021079399 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.92317194, 0.2730864, 0.27051395, -0.2833357, 0.95902, -0.0012120605, -0.2597593, -0.07552725, 0.96271545, 141.27606, -1.1751871, -20.987663)
+
+[node name="temple20" parent="." unique_id=1630091366 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.6966249, 0.002183332, 0.7174325, -0.140723, 0.9809859, 0.13365635, -0.70349944, -0.1940675, 0.6836864, 141.27606, -1.7700667, 56.920967)
+
+[node name="temple21" parent="." unique_id=1182300094 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.07880096, 0.23275861, 0.96933675, -0.061744455, 0.9716331, -0.22829047, -0.9949766, -0.04186167, 0.0909371, 105.6879, -1.3511133, 123.748146)
+
+[node name="temple22" parent="." unique_id=1748092672 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.43656668, -0.17089465, 0.8832921, -0.1302655, 0.95944023, 0.25001112, -0.8901916, -0.22420892, 0.39659774, -108.19577, -1.9681301, 123.748146)
+
+[node name="temple23" parent="." unique_id=969804813 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.79754376, 0.09193077, 0.5962157, 0.04831037, 0.9754133, -0.21502274, -0.60132414, 0.20029333, 0.7734934, -108.19577, -2.7443662, 48.18705)
+
+[node name="temple24" parent="." unique_id=1032714212 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9096273, 0.12127386, 0.39733016, -0.038979433, 0.97713727, -0.20900565, -0.41359302, 0.17462964, 0.89355785, -108.19577, -1.739233, -80.92674)
+
+[node name="temple25" parent="." unique_id=1043413618 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.9061293, -0.19751696, -0.37405434, 0.26652429, 0.9532694, 0.14227444, 0.32847318, -0.22861333, 0.91642857, -108.19577, -2.2623885, -154.36711)
+
+[node name="temple26" parent="." unique_id=405635984 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.5225427, -0.018877208, -0.8524041, 0.26652429, 0.9532694, 0.14227444, 0.80988514, -0.3015305, 0.50315535, 141.13745, -2.2623885, -154.36711)
+
+[node name="temple27" parent="." unique_id=1585921435 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.5225428, -0.01887722, -0.85240424, 0.20308498, 0.97373587, 0.10293147, 0.8280736, -0.22689621, 0.51265246, 115.59108, -2.0434086, 211.22293)
+
 [node name="player" parent="." unique_id=1610950526 instance=ExtResource("2_tlwt5")]
-transform = Transform3D(0.99935555, 0, 0.0358937, 0, 1, 0, -0.0358937, 0, 0.99935555, -1.66996, 2.2738605, 13.446627)
+transform = Transform3D(0.99935555, 0, 0.0358937, 0, 1, 0, -0.0358937, 0, 0.99935555, -1.66996, 2.2738605, 38.01471)
 
 [node name="transition_effect" parent="." unique_id=221787366 instance=ExtResource("3_i7141")]
 reversed = true
 start_imediatly = true
 
 [node name="demon" parent="." unique_id=1293444034 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1025352, 1.7960315, -19.671692)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.6023, 1.7960315, -19.671692)
+skeleton = NodePath("../CanvasLayer")
+main = NodePath("..")
+move_speed = 4.345
+
+[node name="demon2" parent="." unique_id=1275114503 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.73569, 1.7960315, -19.671692)
+skeleton = NodePath("../CanvasLayer")
+main = NodePath("..")
+move_speed = 4.345
+
+[node name="demon3" parent="." unique_id=2015861145 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.072884, 1.7960315, 46.08557)
+skeleton = NodePath("../CanvasLayer")
+main = NodePath("..")
+move_speed = 4.345
+
+[node name="demon4" parent="." unique_id=1934976001 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.072884, 1.7960315, -101.11632)
 skeleton = NodePath("../CanvasLayer")
 main = NodePath("..")
 move_speed = 4.345
@@ -228,6 +327,21 @@ process_priority = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.756676, 17.115438, -32.0574)
 main = NodePath("..")
 
+[node name="light14" parent="." unique_id=1671430176 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.756676, 17.115438, -84.13218)
+main = NodePath("..")
+
+[node name="light15" parent="." unique_id=1050076141 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.06498, 17.115438, -84.13218)
+main = NodePath("..")
+
+[node name="light16" parent="." unique_id=85985749 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.484222, 17.115438, -84.13218)
+main = NodePath("..")
+
 [node name="light4" parent="." unique_id=1949764154 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
 process_priority = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.962505, 17.115438, 6.82526)
@@ -237,6 +351,36 @@ curve_max_range = 30.0
 [node name="light5" parent="." unique_id=1483504153 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
 process_priority = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.666424, 17.115438, -19.883953)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light9" parent="." unique_id=814391397 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.666424, 17.115438, 93.00009)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light10" parent="." unique_id=1567044766 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.511173, 17.115438, 180.39548)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light11" parent="." unique_id=771437167 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.511173, 17.115438, 90.24869)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light12" parent="." unique_id=1351655849 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.10008, 17.115438, 172.93127)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light13" parent="." unique_id=1344468329 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.16649, 17.115438, 129.0275)
 main = NodePath("..")
 curve_max_range = 30.0
 
@@ -259,6 +403,15 @@ mesh = SubResource("PlaneMesh_tlwt5")
 [node name="temple2" parent="." unique_id=1739965148 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(0.8699515, 0, -0.49313733, 0, 1, 0, 0.49313733, 0, 0.8699515, -36.365593, 0, -64.46718)
 
+[node name="temple11" parent="." unique_id=672195682 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.28426644, 0, -0.95874536, 0, 1, 0, 0.95874536, 0, 0.28426644, -65.383675, 0, -30.877762)
+
+[node name="temple12" parent="." unique_id=1481180080 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-0.14062467, 0, -0.99006295, 0, 1, 0, 0.99006295, 0, -0.14062467, -65.383675, 0, 8.277779)
+
+[node name="temple13" parent="." unique_id=1344618996 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(0.20961864, 0, -0.97778326, 0, 1, 0, 0.97778326, 0, 0.20961864, -65.383675, 0, 36.92534)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=124371494]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=298329678]
@@ -266,11 +419,11 @@ shape = SubResource("WorldBoundaryShape3D_036b0")
 
 [node name="start_particles" type="GPUParticles3D" parent="." unique_id=1360227159]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84.72058)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -136.15883)
 emitting = false
-amount = 26
+amount = 94
 process_material = SubResource("ParticleProcessMaterial_7r4gi")
-draw_pass_1 = SubResource("SphereMesh_w7kh3")
+draw_pass_1 = SubResource("SphereMesh_4mrxx")
 
 [node name="start_particle_end" type="GPUParticles3D" parent="start_particles" unique_id=1913321161]
 unique_name_in_owner = true
@@ -289,21 +442,32 @@ script = SubResource("GDScript_e3hyu")
 main = NodePath("../..")
 start_range = 5.0
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="start_particles/objective" unique_id=568690055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.645, 0)
+[node name="particle_rain" type="GPUParticles3D" parent="start_particles/objective" unique_id=568690055]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 52.792404, 0)
 layers = 2
-amount = 78
-visibility_aabb = AABB(-2.9056969, -21.003016, -2.7961273, 5.760852, 23.862576, 5.6359787)
+amount = 110
+lifetime = 1.8
+visibility_aabb = AABB(-5.3512316, -60.838024, -5.1133804, 10.828357, 62.634815, 10.089706)
 process_material = SubResource("ParticleProcessMaterial_4mrxx")
 draw_pass_1 = SubResource("CapsuleMesh_7r4gi")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="start_particles/objective/GPUParticles3D" unique_id=228576433]
+[node name="SpotLight3D" type="SpotLight3D" parent="start_particles/objective/particle_rain" unique_id=228576433]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-spot_range = 28.989962
-spot_angle = 11.045697
+spot_range = 61.524544
+spot_angle = 4.532422
 
 [node name="Timer" type="Timer" parent="start_particles/objective" unique_id=1813441825]
 wait_time = 3.0
 one_shot = true
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1477158295]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer2" unique_id=249652479]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="timeout" from="start_particles/objective/Timer" to="start_particles/objective" method="_on_timer_timeout"]

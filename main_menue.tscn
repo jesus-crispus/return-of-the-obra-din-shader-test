@@ -122,6 +122,7 @@ layer = 6
 
 [node name="light" parent="." unique_id=976164297 instance=ExtResource("3_6jjk0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8630466, 7.542109, -2.9520164)
+omni_range = 57.052
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1820949601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.867, 5.869, 0)

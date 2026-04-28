@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 	
 	if start_time != 0 or start_imediatly:
 		var time : float = Time.get_ticks_msec()
+		
 		time /= 1000
 		
 		if start_time + transition_time < time:

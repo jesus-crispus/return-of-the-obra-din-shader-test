@@ -9,6 +9,7 @@ extends OmniLight3D
 # Called when the node enters the scene tree for the first time.
 var start_height : float
 var end_height : float = 0
+var velocity = Vector2(0,0)
 
 var light_energy_max : float
 var light_range : float
@@ -46,3 +47,6 @@ func _process(delta: float) -> void:
 	
 	%mesh.scale = self.scale * sample_position
 	
+	position += Vector3(velocity.x,0,velocity.y)
+	velocity.x += randf_range(-0.1,0.1) * delta
+	velocity.y += randf_range(-0.1,0.1) * delta

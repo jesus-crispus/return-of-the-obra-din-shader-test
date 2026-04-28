@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c2wi5ri8vm3ya" path="res://light.gd" id="1_hdgcg"]
 
 [sub_resource type="Curve" id="Curve_hdgcg"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), -1.8583529, -1.8583529, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), -0.3904958, -0.3904958, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eaa0b"]
@@ -19,7 +19,7 @@ process_priority = 1
 light_color = Color(1, 1, 0, 1)
 light_energy = 3.0
 shadow_enabled = true
-omni_range = 70.0
+omni_range = 100.0
 script = ExtResource("1_hdgcg")
 curve_max_range = 20.0
 curve_minimum_range = 10.0
