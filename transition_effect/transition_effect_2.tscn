@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cowtj3wpkcb0s"]
+
+[ext_resource type="Script" uid="uid://dnf8ye2g685jg" path="res://transition_effect/transition_effect2.gd" id="1_elenk"]
+[ext_resource type="Shader" uid="uid://dknvues6uq5i3" path="res://transition_effect/transition_effect2.gdshader" id="2_csu6o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a32v0"]
+shader = ExtResource("2_csu6o")
+shader_parameter/multiplier = 0.0
+
+[node name="transition_effect2" type="CanvasLayer" unique_id=1022595735]
+script = ExtResource("1_elenk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1147553453]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_a32v0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

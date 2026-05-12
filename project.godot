@@ -19,6 +19,10 @@ run/main_scene="uid://cyjdp807uisf"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+TimeLord="*uid://ct3el4d5wn3ko"
+
 [display]
 
 window/size/viewport_width=1920

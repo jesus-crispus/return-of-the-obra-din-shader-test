@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b35y0qp6witex"]
+
+[sub_resource type="GDScript" id="GDScript_mf4mk"]
+script/source = "extends Node
+
+#func time_update(finised : bool, value : float, _self: Node):
+#	print(\"hello\")
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	TimeLord._set_timer(5,self)
+	
+
+	#TimeLord.timer_update.connect(self.time_update)
+	
+	
+	while true:
+		
+		
+		var sig:Array = await TimeLord.timer_update
+		
+		if sig[TimeLord.signal_data._self] != self:
+			return
+		
+		print(\"time\", sig[TimeLord.signal_data.value])
+		
+		if sig[TimeLord.signal_data.finised]:
+			print(\"timer finished\")
+			break
+
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="test" type="Node" unique_id=1490201894]
+script = SubResource("GDScript_mf4mk")

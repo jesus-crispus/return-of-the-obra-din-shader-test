@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ct3el4d5wn3ko"]
+
+[ext_resource type="Script" uid="uid://c5m4god3hcwka" path="res://time_lord.gd" id="1_j2o38"]
+
+[node name="TimeLord" type="Node" unique_id=64319529]
+script = ExtResource("1_j2o38")

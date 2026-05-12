@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cf7v5n03wd3fd" path="res://scenes/world.gd" id="1_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://bqq0lnl2dup87" path="res://temple.tscn" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://cowtj3wpkcb0s" path="res://transition_effect/transition_effect_2.tscn" id="2_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://naimq02oququ" path="res://player.tscn" id="2_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://ckig4j3qsh5no" path="res://transition_effect/transition_effect.tscn" id="3_i7141"]
 [ext_resource type="Shader" uid="uid://svoasrrmgxkt" path="res://test.gdshader" id="3_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://h7s8d1sskn0i" path="res://demon.tscn" id="4_036b0"]
 [ext_resource type="PackedScene" uid="uid://37c36ujkr6f6" path="res://light.tscn" id="4_aqk2v"]
@@ -189,6 +189,10 @@ process_priority = -1
 script = ExtResource("1_4mrxx")
 player = NodePath("player")
 
+[node name="transition_effect2" parent="." unique_id=1022595735 instance=ExtResource("2_4mrxx")]
+unique_name_in_owner = true
+layer = 6
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=355791380]
 environment = SubResource("Environment_aqk2v")
 
@@ -268,10 +272,6 @@ transform = Transform3D(0.5225428, -0.01887722, -0.85240424, 0.20308498, 0.97373
 
 [node name="player" parent="." unique_id=1610950526 instance=ExtResource("2_tlwt5")]
 transform = Transform3D(0.99935555, 0, 0.0358937, 0, 1, 0, -0.0358937, 0, 0.99935555, -1.66996, 2.2738605, 38.01471)
-
-[node name="transition_effect" parent="." unique_id=221787366 instance=ExtResource("3_i7141")]
-reversed = true
-start_imediatly = true
 
 [node name="demon" parent="." unique_id=1293444034 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.6023, 1.7960315, -19.671692)
