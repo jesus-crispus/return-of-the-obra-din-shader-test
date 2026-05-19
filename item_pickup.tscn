@@ -8,13 +8,15 @@ _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(12, 1), 0.11016313, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_im1t2"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -0.3794341), 0.0, 0.0, 0, 0]
-point_count = 2
+_limits = [-1.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0.062650606, 2), 0.0, -0.11711226, 0, 0, Vector2(0.5945946, 1.3630965), -4.1534624, -4.1534624, 0, 0, Vector2(1, -0.3794341), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im1t2"]
 albedo_color = Color(1, 0, 0, 1)
 emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.11
 
 [sub_resource type="SphereMesh" id="SphereMesh_hpx0b"]
 material = SubResource("StandardMaterial3D_im1t2")

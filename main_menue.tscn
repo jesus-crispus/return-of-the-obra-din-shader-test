@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://jqk7ou6eq5ca" path="res://material/main_theam.tres" id="1_ldtmt"]
 [ext_resource type="Shader" uid="uid://dxlbaum4o5aql" path="res://dither_before_compleatly_break_it.gdshader" id="3_5wffx"]
 [ext_resource type="PackedScene" uid="uid://37c36ujkr6f6" path="res://light.tscn" id="3_6jjk0"]
+[ext_resource type="FontVariation" uid="uid://4k1wgnr1s3q2" path="res://fonts/main_font.tres" id="3_18v7v"]
 [ext_resource type="PackedScene" uid="uid://cowtj3wpkcb0s" path="res://transition_effect/transition_effect_2.tscn" id="3_yf64j"]
 [ext_resource type="PackedScene" uid="uid://b763onrmhctvk" path="res://big_temple.tscn" id="4_7k14n"]
 
@@ -11,6 +12,20 @@
 background_mode = 1
 tonemap_mode = 2
 glow_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6h05"]
+font = ExtResource("3_18v7v")
+font_size = 50
+font_color = Color(0, 0.39215687, 0, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wbhxk"]
+font = ExtResource("3_18v7v")
+font_size = 26
+font_color = Color(0, 0.39215687, 0, 1)
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
 domain_warp_enabled = true
@@ -76,7 +91,7 @@ func _process(delta: float) -> void:
 
 [node name="main_menue" type="Node" unique_id=2128508007 node_paths=PackedStringArray("transition")]
 script = ExtResource("1_kfeh0")
-start_time = 1.0
+start_time = 3.0
 transition = NodePath("transition_effect2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=420239046]
@@ -106,14 +121,27 @@ size_flags_vertical = 4
 [node name="Label" type="Label" parent="CanvasLayer/Container/VBoxContainer" unique_id=1623650572]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "test"
+text = "Shadows Of sorrows"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CanvasLayer/Container/VBoxContainer" unique_id=1313847472]
 layout_mode = 2
 text = "Start"
 
+[node name="Label2" type="Label" parent="CanvasLayer/Container/VBoxContainer" unique_id=1312978465]
+layout_mode = 2
+text = "controls"
+label_settings = SubResource("LabelSettings_l6h05")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/Container/VBoxContainer" unique_id=1998537909]
+layout_mode = 2
+text = "wasd for movment"
+label_settings = SubResource("LabelSettings_wbhxk")
+horizontal_alignment = 1
+
 [node name="Button2" type="Button" parent="CanvasLayer/Container/VBoxContainer" unique_id=1830145602]
+visible = false
 layout_mode = 2
 text = "gunnar"
 

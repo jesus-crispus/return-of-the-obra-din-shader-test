@@ -65,10 +65,12 @@ func activate_demons():
 		deamon_list[i].process_mode = Node.PROCESS_MODE_INHERIT
 		deamon_list[i].show()
 	demons_are_active = true
+	%ObjectiveManeger.iterate_objectives()
+
 
 func player_lost():
 	
-	player.died(3.0)
+	
 	lost = true
 	
 	
@@ -79,3 +81,18 @@ func player_lost():
 	add_sibling(instance)
 	self.queue_free()
 	
+
+
+func player_won():
+	
+	
+	lost = true
+	
+	
+	
+	await transition.start_transition(5,false)
+	var world_scene : PackedScene = load("res://main_menue.tscn")
+	var instance = world_scene.instantiate()
+	add_sibling(instance)
+	self.queue_free()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

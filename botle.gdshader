@@ -1,6 +1,7 @@
 shader_type spatial;
 
 
+
 uniform vec4 bright_color : source_color;
 uniform vec4 dark_color : source_color;
 

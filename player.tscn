@@ -11,18 +11,47 @@ point_count = 2
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
 
+[sub_resource type="Curve" id="Curve_hqtel"]
+_data = [Vector2(0, 0), 0.0, 0.95344156, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1jxqw"]
+curve = SubResource("Curve_hqtel")
+
+[sub_resource type="Curve" id="Curve_2hs0m"]
+_data = [Vector2(0, 1), 0.0, -0.21022761, 0, 0, Vector2(1, 0), -0.47324458, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dw050"]
+curve = SubResource("Curve_2hs0m")
+
+[sub_resource type="Curve" id="Curve_sweqy"]
+_data = [Vector2(0, 0), 0.0, 4.64849, 0, 0, Vector2(1, 0.640405), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_b26j0"]
+curve = SubResource("Curve_sweqy")
+
+[sub_resource type="CurveTexture" id="CurveTexture_n7ghd"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hqtel"]
 shader = ExtResource("3_i3pqv")
-shader_parameter/move_dir = Vector3(0, 0, 0)
+shader_parameter/move_speed_curve_xz = SubResource("CurveTexture_1jxqw")
+shader_parameter/move_speed_curve_y = SubResource("CurveTexture_dw050")
+shader_parameter/move_dir = Vector3(-0.705, 0.84, 0)
+shader_parameter/scale_curve = SubResource("CurveTexture_b26j0")
+shader_parameter/speed_curve = SubResource("CurveTexture_n7ghd")
+shader_parameter/start_spred_radius = 0.0130000006175
+shader_parameter/dampening = 4.085
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hs0m"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvl01"]
 albedo_color = Color(0, 1, 0, 1)
 emission_enabled = true
 emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 16.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_1jxqw"]
-material = SubResource("StandardMaterial3D_2hs0m")
+material = SubResource("StandardMaterial3D_nvl01")
 radius = 0.006
 height = 0.013
 radial_segments = 8
@@ -40,7 +69,7 @@ shader_parameter/filed_top_y = 0.036
 shader_parameter/filed_bottom_y = -0.038
 shader_parameter/head_bob = 0.0
 shader_parameter/head_bob_strengh = 0.00800000038
-shader_parameter/filed_amount = 1.0
+shader_parameter/filed_amount = 0.0
 shader_parameter/sine_wave_magnitude = 0.0050000002375
 shader_parameter/sine_wave_speed = 2.412
 shader_parameter/sine_wave_lengh = 44.522
@@ -51,19 +80,17 @@ top_radius = 0.01
 bottom_radius = 0.04
 height = 0.1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqtel"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hs0m"]
 albedo_color = Color(1, 0, 0, 1)
 emission_enabled = true
 emission = Color(1, 0, 0, 1)
 emission_energy_multiplier = 0.1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_sweqy"]
-material = SubResource("StandardMaterial3D_hqtel")
+material = SubResource("StandardMaterial3D_2hs0m")
 top_radius = 0.015
 bottom_radius = 0.011
 height = 0.01
-
-[sub_resource type="SphereMesh" id="SphereMesh_hqtel"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
 radius = 0.56396484
@@ -84,6 +111,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("2_onrkg")
 head_bob_multiplier = 35.12
 head_bob_speed_y = 8.21
+mouse_sensitivity_x = 4.0
+mouse_sensitivity_y = 4.0
 
 [node name="Camera" type="Camera3D" parent="head" unique_id=683108120]
 unique_name_in_owner = true
@@ -97,7 +126,10 @@ current = true
 [node name="GPUParticles3D" type="GPUParticles3D" parent="head/Camera" unique_id=1321916530]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25910807, -0.6116729)
-amount = 331
+visible = false
+emitting = false
+amount = 30
+lifetime = 2.0
 local_coords = true
 process_material = SubResource("ShaderMaterial_hqtel")
 draw_pass_1 = SubResource("SphereMesh_1jxqw")
@@ -110,10 +142,6 @@ mesh = SubResource("CylinderMesh_i3pqv")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="head/Camera/GPUParticles3D/bottle" unique_id=2072728181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0494951, 0)
 mesh = SubResource("CylinderMesh_sweqy")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="head/Camera" unique_id=1400752331]
-transform = Transform3D(0.049, 0, 0, 0, 0.049, 0, 0, 0, 0.049, 0, 0, -1.8279912)
-mesh = SubResource("SphereMesh_hqtel")
 
 [node name="lerp_target" type="Node3D" parent="head" unique_id=1044050708]
 unique_name_in_owner = true

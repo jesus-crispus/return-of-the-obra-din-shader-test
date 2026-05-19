@@ -5,10 +5,13 @@ var player : CharacterBody3D
 @export var move_speed : float;
 @export var agro_range : float;
 @export var speed_curve : Curve;
-
+@export var bool_no_initialize : bool = false;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if bool_no_initialize == true:
+		return
+	
 	print("self.name")
 	player = main.player
 	main.ad_demon(self)
@@ -25,7 +28,8 @@ var velocity : Vector3
 var curently_leeping : bool = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
+	if bool_no_initialize == true:
+		return
 	
 	
 	if player.position.distance_to(position) < agro_range and curently_leeping == false:

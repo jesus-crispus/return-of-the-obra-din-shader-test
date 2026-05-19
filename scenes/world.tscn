@@ -11,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://dxlbaum4o5aql" path="res://dither_before_compleatly_break_it.gdshader" id="8_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://qu103g2nxudo" path="res://Ny mapp/bayer_4x4.png" id="9_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://c7rfjlhv86dq1" path="res://item_pickup_spawn_location.tscn" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://qgswqr4pg3nt" path="res://pole.tscn" id="12_q5onr"]
 
 [sub_resource type="Environment" id="Environment_aqk2v"]
 background_mode = 1
@@ -34,7 +35,7 @@ curve = SubResource("Curve_e3hyu")
 shader = ExtResource("8_7r4gi")
 shader_parameter/bright_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
 shader_parameter/dark_color = Color(0, 0, 0, 1)
-shader_parameter/debug_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+shader_parameter/debug_color = Color(0, 0, 0, 1)
 shader_parameter/bayer_texture = ExtResource("9_7r4gi")
 shader_parameter/warp_curve = SubResource("CurveTexture_q5onr")
 shader_parameter/bayer_texture_size = Vector2(4, 4)
@@ -231,18 +232,58 @@ lose_distance = 2.0
 unique_name_in_owner = true
 script = ExtResource("2_w7kh3")
 main = NodePath("..")
-amount_off_objectives = 10
+amount_off_objectives = 5
 
 [node name="item_pickup_spawn_location" parent="ObjectiveManeger" unique_id=40928974 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.308777, 0.15532398, -121.12832)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.533585, 0.15532398, -96.714264)
 objective_manager = NodePath("..")
 
 [node name="item_pickup_spawn_location2" parent="ObjectiveManeger" unique_id=1248609173 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.158016, 0.15532398, -126.016304)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.748066, 0.15532398, -15.885422)
 objective_manager = NodePath("..")
 
 [node name="item_pickup_spawn_location3" parent="ObjectiveManeger" unique_id=115965645 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.867737, 0.15532398, -103.03213)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.25067, 0.15532398, -103.03213)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location4" parent="ObjectiveManeger" unique_id=289747372 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.24534, 0.15532398, 70.120094)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location5" parent="ObjectiveManeger" unique_id=1913394220 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.063705, 0.15532398, 2.583931)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location6" parent="ObjectiveManeger" unique_id=1929114348 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.063705, 0.15532398, 85.17109)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location7" parent="ObjectiveManeger" unique_id=873243488 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.347458, 0.15532398, 138.22147)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location8" parent="ObjectiveManeger" unique_id=396086198 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7888184, 0.15532398, 138.22147)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location9" parent="ObjectiveManeger" unique_id=1737808322 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.65625, 0.15532398, 138.22147)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location10" parent="ObjectiveManeger" unique_id=1250850219 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.65625, 0.15532398, 92.632706)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location11" parent="ObjectiveManeger" unique_id=1670350971 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.97849, 0.15532398, 64.78409)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location12" parent="ObjectiveManeger" unique_id=784365191 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.97849, 0.15532398, 20.982178)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location13" parent="ObjectiveManeger" unique_id=361788273 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.900742, 0.15532398, 20.982178)
 objective_manager = NodePath("..")
 
 [node name="transition_effect2" parent="." unique_id=1022595735 instance=ExtResource("2_4mrxx")]
@@ -345,7 +386,7 @@ main = NodePath("..")
 move_speed = 4.345
 
 [node name="demon4" parent="." unique_id=1934976001 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7950268, 1.7960315, -118.52529)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7198715, 1.7960315, -74.29316)
 main = NodePath("..")
 move_speed = 4.345
 
@@ -398,6 +439,60 @@ main = NodePath("..")
 [node name="light4" parent="." unique_id=1949764154 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
 process_priority = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.962505, 17.115438, 6.82526)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light17" parent="." unique_id=612223994 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.4819, 17.115438, 6.82526)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light18" parent="." unique_id=1319041980 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.4819, 17.115438, 69.65509)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light19" parent="." unique_id=1055822032 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.4819, 17.115438, -39.4933)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light20" parent="." unique_id=423156899 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.12579, 17.115438, -39.4933)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light21" parent="." unique_id=237815003 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.12579, 17.115438, 32.311462)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light25" parent="." unique_id=441190553 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.696617, 17.115438, 32.311462)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light22" parent="." unique_id=496440754 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.19789, 17.115438, 123.94931)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light23" parent="." unique_id=45524794 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.562775, 17.115438, 92.5831)
+main = NodePath("..")
+curve_max_range = 30.0
+
+[node name="light24" parent="." unique_id=1015413968 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
+process_priority = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.562775, 17.115438, -98.89555)
 main = NodePath("..")
 curve_max_range = 30.0
 
@@ -494,6 +589,11 @@ skeleton = NodePath("../..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, -200)
 mesh = SubResource("PlaneMesh_tlwt5")
 skeleton = NodePath("../..")
+
+[node name="pole" parent="MeshInstance3D" unique_id=1516368529 node_paths=PackedStringArray("main") instance=ExtResource("12_q5onr")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.608233, 0.49531382, -151.79642)
+main = NodePath("../..")
 
 [node name="temple2" parent="." unique_id=1739965148 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(0.8699515, 0, -0.49313733, 0, 1, 0, 0.49313733, 0, 0.8699515, -36.365593, 0, -64.46718)

@@ -53,7 +53,7 @@ func initialize():
 	way_finding_particles = main.player.get_way_finding_particles()
 	
 	# temporary locattion for debuging
-	iterate_objectives()
+	
 
 func generate_unqe_random_number():
 	
@@ -78,17 +78,27 @@ func generate_unqe_random_number():
 		random_indecies.push_back(random_index)
 	
 
+
+var bottle_fill_amount := 0.0
 func iterate_objectives():
 	
-	for pickup in item_pickups:
-		pickup.show()
-		target_position = pickup.global_position
-		pickup.process_mode = Node.PROCESS_MODE_INHERIT
+	way_finding_particles.show()
+	way_finding_particles.emitting = true
+	for pickup in item_pickups.size():
+		item_pickups[pickup].show()
+		target_position = item_pickups[pickup].global_position
+		item_pickups[pickup].process_mode = Node.PROCESS_MODE_INHERIT
 		
-		await pickup.picked_up
+		await item_pickups[pickup].picked_up
+		bottle_fill_amount =  float(pickup + 1.0) / float(item_pickups.size()) 
+		main.player.get_bottle().mesh.material.set_shader_parameter("filed_amount",bottle_fill_amount )
 	
+	target_position = %pole.global_position
+	await %pole.end
+	%pole.show_bottle()
+	way_finding_particles.hide()
 	
-	
+	main.player_won()
 
 
 var target_position : Vector3
