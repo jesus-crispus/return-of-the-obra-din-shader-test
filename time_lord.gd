@@ -24,27 +24,25 @@ func update_timers() -> void:
 	if timer_owner.size() == 0:
 		return
 	
-	var remove_att : int
 	var remove : bool = false
 	
 	for i in timer_owner.size():
+		var index : int = timer_owner.size() - i - 1
+		
 		
 		var timer_finished : bool 
-		if Time.get_ticks_msec() > timer_start_time[i] + timer_time_amount[i]:
+		if Time.get_ticks_msec() > timer_start_time[index] + timer_time_amount[index]:
 			timer_finished = true
 		else:
 			timer_finished = false
 		
-		var time_persentage = float(Time.get_ticks_msec() - timer_start_time[i]) / float(timer_time_amount[i])
-		timer_update.emit(timer_finished, clampf(time_persentage,0,1), timer_owner[i])
+		var time_persentage = float(Time.get_ticks_msec() - timer_start_time[index]) / float(timer_time_amount[index])
+		timer_update.emit(timer_finished, clampf(time_persentage,0,1), timer_owner[index])
 		
 		if timer_finished == true:
-			remove_att = i
-	
-	if remove :
-		timer_start_time.remove_at(remove_att)
-		timer_time_amount.remove_at(remove_att)
-		timer_owner.remove_at(remove_att)
+			timer_start_time.remove_at(index)
+			timer_time_amount.remove_at(index)
+			timer_owner.remove_at(index)
 
 
 

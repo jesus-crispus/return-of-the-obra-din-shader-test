@@ -61,3 +61,5 @@ func camera_bounce():
 	position.y = 0.5 + head_bob_amont
 	position.x = head_bob_amont / 2
 	print("head_bob_amont : ",head_bob_amont)
+	
+	%bottle.mesh.material.set_shader_parameter("head_bob",head_bob_amont)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kiglwvyoc70g" path="res://main_menue.gd" id="1_kfeh0"]
 [ext_resource type="Theme" uid="uid://jqk7ou6eq5ca" path="res://material/main_theam.tres" id="1_ldtmt"]
-[ext_resource type="Shader" uid="uid://svoasrrmgxkt" path="res://test.gdshader" id="2_ms0q7"]
+[ext_resource type="Shader" uid="uid://dxlbaum4o5aql" path="res://dither_before_compleatly_break_it.gdshader" id="3_5wffx"]
 [ext_resource type="PackedScene" uid="uid://37c36ujkr6f6" path="res://light.tscn" id="3_6jjk0"]
 [ext_resource type="PackedScene" uid="uid://cowtj3wpkcb0s" path="res://transition_effect/transition_effect_2.tscn" id="3_yf64j"]
 [ext_resource type="PackedScene" uid="uid://b763onrmhctvk" path="res://big_temple.tscn" id="4_7k14n"]
@@ -22,6 +22,7 @@ seamless = true
 as_normal_map = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwbse"]
+albedo_color = Color(0, 1, 1, 1)
 normal_enabled = true
 normal_texture = SubResource("NoiseTexture2D_ms0q7")
 uv1_scale = Vector3(98.36, 98.36, 98.36)
@@ -34,13 +35,26 @@ size = Vector2(1000, 1000)
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tlwt5"]
 load_path = "res://.godot/imported/bayer_4x4.png-957b33314f7c2e7532d46ff12dfc0f88.ctex"
 
+[sub_resource type="Curve" id="Curve_18v7v"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.8903563, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_l6h05"]
+curve = SubResource("Curve_18v7v")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6jjk0"]
-shader = ExtResource("2_ms0q7")
+shader = ExtResource("3_5wffx")
 shader_parameter/bright_color = Color(1, 1, 1, 1)
 shader_parameter/dark_color = Color(0, 0, 0, 1)
 shader_parameter/debug_color = Color(0, 0, 0, 1)
 shader_parameter/bayer_texture = SubResource("CompressedTexture2D_tlwt5")
+shader_parameter/warp_curve = SubResource("CurveTexture_l6h05")
 shader_parameter/bayer_texture_size = Vector2(4, 4)
+shader_parameter/noise_vec_R = Vector2(-3, 2)
+shader_parameter/noise_vec_G = Vector2(4.667, 7.76)
+shader_parameter/player_position = Vector2(0, 0)
+shader_parameter/rotation_speed = 0.0
+shader_parameter/brightness_threshold_weight = 0.5
 
 [sub_resource type="GDScript" id="GDScript_7k14n"]
 script/source = "extends Camera3D
@@ -62,6 +76,7 @@ func _process(delta: float) -> void:
 
 [node name="main_menue" type="Node" unique_id=2128508007 node_paths=PackedStringArray("transition")]
 script = ExtResource("1_kfeh0")
+start_time = 1.0
 transition = NodePath("transition_effect2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=420239046]

@@ -1,5 +1,35 @@
 [gd_scene format=3 uid="uid://h7s8d1sskn0i"]
 
+[ext_resource type="Script" uid="uid://bvn7p7frnlsem" path="res://demon.gd" id="1_dv6x7"]
+[ext_resource type="Shader" uid="uid://cgctccmkoflax" path="res://blob.gdshader" id="2_08f0l"]
+[ext_resource type="AudioStream" uid="uid://dev1r0eu0mvkf" path="res://adio/hya2.mp3" id="3_vio0h"]
+[ext_resource type="PackedScene" uid="uid://csaio1ee1gjmj" path="res://chanting.tscn" id="4_vio0h"]
+
+[sub_resource type="Curve" id="Curve_dv6x7"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.48487246, 10), 0.06733018, 0.06733018, 0, 0, Vector2(0.9091797, 7.3874445), -22.355967, -22.355967, 0, 0, Vector2(1, 0), -6.3077755, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_vdycq"]
+_data = [Vector2(0, 1), 0.0, -0.42104614, 0, 0, Vector2(1, 0), -2.4844744, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_vio0h"]
+curve = SubResource("Curve_vdycq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hf2h4"]
+render_priority = 0
+shader = ExtResource("2_08f0l")
+shader_parameter/curve = SubResource("CurveTexture_vio0h")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jlc2q"]
+material = SubResource("ShaderMaterial_hf2h4")
+top_radius = 3.0
+bottom_radius = 3.0
+radial_segments = 32
+rings = 30
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1h56p"]
 albedo_color = Color(0, 0, 1, 1)
 emission_enabled = true
@@ -11,47 +41,42 @@ material = SubResource("StandardMaterial3D_1h56p")
 radius = 2.5
 height = 5.0
 
-[sub_resource type="GDScript" id="GDScript_1h56p"]
-script/source = "extends MeshInstance3D
-#class_name  Demon
-@export var main : Main
-var player : CharacterBody3D
-@export var move_speed : float;
-@export var agro_range : float;
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dv6x7"]
+albedo_color = Color(0, 0, 1, 1)
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 16.0
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_08f0l"]
+material = SubResource("StandardMaterial3D_dv6x7")
+top_radius = 0.0
 
+[node name="demon" type="Node3D" unique_id=1672020059]
+script = ExtResource("1_dv6x7")
+move_speed = 6.0
+agro_range = 80.0
+speed_curve = SubResource("Curve_dv6x7")
+leap_homing = 0.4
+leap_speed = 200.0
+leap_time = 4.283
+leap_coldown = 1.5
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	print(\"self.name\")
-	player = main.player
-	main.ad_demon(self)
-	print(\"self.name\")
-	self.process_mode = Node.PROCESS_MODE_DISABLED
-	self.hide()
+[node name="Node3D" type="MeshInstance3D" parent="." unique_id=78170142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("CylinderMesh_jlc2q")
 
-
-
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	
-	
-	
-	if player.position.distance_to(position) < agro_range:
-		var move_dir : Vector3 = player.position * self.transform
-		
-		move_dir = Vector3(move_dir.x,0,move_dir.z).normalized()
-		
-		position += move_dir * move_speed * delta;
-"
-
-[node name="demon" type="MeshInstance3D" unique_id=1293444034]
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=1293444034]
+unique_name_in_owner = true
+visible = false
 mesh = SubResource("SphereMesh_dv6x7")
-script = SubResource("GDScript_1h56p")
-move_speed = 2.0
-agro_range = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="mesh" unique_id=1426441228]
+transform = Transform3D(0.840699, 0.54150283, 0, -0.54150283, 0.840699, 0, 0, 0, 1, 1.7965686, 2.7697926, 0)
+mesh = SubResource("CylinderMesh_08f0l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="mesh" unique_id=109987476]
+transform = Transform3D(0.84056664, -0.5417082, 0, 0.5417082, 0.84056664, 0, 0, 0, 1, -1.797, 2.77, 0)
+mesh = SubResource("CylinderMesh_08f0l")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1781083836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2617764, 0)
@@ -60,3 +85,13 @@ light_energy = 40.155
 light_cull_mask = 4294967293
 shadow_blur = 10.0
 omni_range = 53.413
+omni_attenuation = 3.033
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=513279557]
+unique_name_in_owner = true
+stream = ExtResource("3_vio0h")
+unit_size = 5.0
+max_db = 1.0
+autoplay = true
+
+[node name="chanting" parent="." unique_id=753656074 instance=ExtResource("4_vio0h")]

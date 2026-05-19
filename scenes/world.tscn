@@ -4,26 +4,45 @@
 [ext_resource type="PackedScene" uid="uid://bqq0lnl2dup87" path="res://temple.tscn" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://cowtj3wpkcb0s" path="res://transition_effect/transition_effect_2.tscn" id="2_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://naimq02oququ" path="res://player.tscn" id="2_tlwt5"]
-[ext_resource type="Shader" uid="uid://svoasrrmgxkt" path="res://test.gdshader" id="3_tlwt5"]
+[ext_resource type="Script" uid="uid://chg1o1vtajif4" path="res://scenes/objective_maneger.gd" id="2_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://h7s8d1sskn0i" path="res://demon.tscn" id="4_036b0"]
 [ext_resource type="PackedScene" uid="uid://37c36ujkr6f6" path="res://light.tscn" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://b763onrmhctvk" path="res://big_temple.tscn" id="6_dwbse"]
+[ext_resource type="Shader" uid="uid://dxlbaum4o5aql" path="res://dither_before_compleatly_break_it.gdshader" id="8_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://qu103g2nxudo" path="res://Ny mapp/bayer_4x4.png" id="9_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://c7rfjlhv86dq1" path="res://item_pickup_spawn_location.tscn" id="11_e3hyu"]
 
 [sub_resource type="Environment" id="Environment_aqk2v"]
 background_mode = 1
-tonemap_mode = 2
+tonemap_mode = 1
 glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0, 0, 0.039215688, 1)
+fog_density = 0.0307
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tlwt5"]
-load_path = "res://.godot/imported/bayer_4x4.png-957b33314f7c2e7532d46ff12dfc0f88.ctex"
+[sub_resource type="Curve" id="Curve_e3hyu"]
+_data = [Vector2(0, 0), 0.0, 0.60541934, 0, 0, Vector2(1, 1), 2.154201, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_q5onr"]
+texture_mode = 1
+curve = SubResource("Curve_e3hyu")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aqk2v"]
-shader = ExtResource("3_tlwt5")
-shader_parameter/bright_color = Color(1, 1, 1, 1)
+shader = ExtResource("8_7r4gi")
+shader_parameter/bright_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
 shader_parameter/dark_color = Color(0, 0, 0, 1)
-shader_parameter/debug_color = Color(0, 0, 0, 1)
-shader_parameter/bayer_texture = SubResource("CompressedTexture2D_tlwt5")
+shader_parameter/debug_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+shader_parameter/bayer_texture = ExtResource("9_7r4gi")
+shader_parameter/warp_curve = SubResource("CurveTexture_q5onr")
 shader_parameter/bayer_texture_size = Vector2(4, 4)
+shader_parameter/noise_vec_R = Vector2(1, 3)
+shader_parameter/noise_vec_G = Vector2(56.336, 22.884)
+shader_parameter/player_position = Vector2(0, 0)
+shader_parameter/rotation_speed = 0.255
+shader_parameter/brightness_threshold_weight = 0.5
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
 domain_warp_enabled = true
@@ -35,6 +54,7 @@ seamless = true
 as_normal_map = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dwbse"]
+albedo_color = Color(0, 0.6862745, 1, 1)
 normal_enabled = true
 normal_texture = SubResource("NoiseTexture2D_pkg7o")
 uv1_scale = Vector3(98.36, 98.36, 98.36)
@@ -42,9 +62,16 @@ uv1_scale = Vector3(98.36, 98.36, 98.36)
 [sub_resource type="PlaneMesh" id="PlaneMesh_tlwt5"]
 lightmap_size_hint = Vector2i(5002, 5002)
 material = SubResource("StandardMaterial3D_dwbse")
-size = Vector2(1000, 1000)
+size = Vector2(200, 200)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_036b0"]
+
+[sub_resource type="Curve" id="Curve_w7kh3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8051793, 1), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_e3hyu"]
+curve = SubResource("Curve_w7kh3")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7r4gi"]
 emission_shape_offset = Vector3(0, -2.45, 0)
@@ -52,11 +79,12 @@ emission_shape_scale = Vector3(4, 1, 4)
 direction = Vector3(0, 1, 0)
 initial_velocity_min = 17.619999
 initial_velocity_max = 49.649998
+scale_curve = SubResource("CurveTexture_e3hyu")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7r4gi"]
-albedo_color = Color(0.47058824, 0.47058824, 0, 1)
+albedo_color = Color(0, 1, 0, 1)
 emission_enabled = true
-emission = Color(1, 1, 0, 1)
+emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 16.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_4mrxx"]
@@ -66,17 +94,25 @@ height = 0.2
 radial_segments = 4
 rings = 1
 
+[sub_resource type="Curve" id="Curve_7r4gi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8452346, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.099966, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_w7kh3"]
+curve = SubResource("Curve_7r4gi")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w7kh3"]
 emission_shape_offset = Vector3(0, -1, 0)
 emission_shape_scale = Vector3(4, 1, 4)
 direction = Vector3(0, 1, 0)
 initial_velocity_min = 67.38
 initial_velocity_max = 67.38
+scale_curve = SubResource("CurveTexture_w7kh3")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3hyu"]
-albedo_color = Color(1, 1, 0, 1)
+albedo_color = Color(0, 1, 0, 1)
 emission_enabled = true
-emission = Color(1, 1, 0, 1)
+emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 16.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_q5onr"]
@@ -173,9 +209,10 @@ alpha_curve = SubResource("CurveTexture_5wffx")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf64j"]
 vertex_color_use_as_albedo = true
+albedo_color = Color(0, 1, 0, 1)
 roughness = 0.0
 emission_enabled = true
-emission = Color(1, 1, 0, 1)
+emission = Color(0, 1, 0, 1)
 emission_energy_multiplier = 16.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7r4gi"]
@@ -188,6 +225,25 @@ rings = 0
 process_priority = -1
 script = ExtResource("1_4mrxx")
 player = NodePath("player")
+lose_distance = 2.0
+
+[node name="ObjectiveManeger" type="Node" parent="." unique_id=478545449 node_paths=PackedStringArray("main")]
+unique_name_in_owner = true
+script = ExtResource("2_w7kh3")
+main = NodePath("..")
+amount_off_objectives = 10
+
+[node name="item_pickup_spawn_location" parent="ObjectiveManeger" unique_id=40928974 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.308777, 0.15532398, -121.12832)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location2" parent="ObjectiveManeger" unique_id=1248609173 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.158016, 0.15532398, -126.016304)
+objective_manager = NodePath("..")
+
+[node name="item_pickup_spawn_location3" parent="ObjectiveManeger" unique_id=115965645 node_paths=PackedStringArray("objective_manager") instance=ExtResource("11_e3hyu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.867737, 0.15532398, -103.03213)
+objective_manager = NodePath("..")
 
 [node name="transition_effect2" parent="." unique_id=1022595735 instance=ExtResource("2_4mrxx")]
 unique_name_in_owner = true
@@ -198,7 +254,7 @@ environment = SubResource("Environment_aqk2v")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=812086412]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-visible = false
+light_color = Color(0.11764706, 0.11764706, 0, 1)
 shadow_enabled = true
 
 [node name="temple" parent="." unique_id=1525817361 instance=ExtResource("1_fj7yv")]
@@ -271,35 +327,32 @@ transform = Transform3D(0.5225427, -0.018877208, -0.8524041, 0.26652429, 0.95326
 transform = Transform3D(0.5225428, -0.01887722, -0.85240424, 0.20308498, 0.97373587, 0.10293147, 0.8280736, -0.22689621, 0.51265246, 115.59108, -2.0434086, 211.22293)
 
 [node name="player" parent="." unique_id=1610950526 instance=ExtResource("2_tlwt5")]
-transform = Transform3D(0.99935555, 0, 0.0358937, 0, 1, 0, -0.0358937, 0, 0.99935555, -1.66996, 2.2738605, 38.01471)
+transform = Transform3D(0.99935555, 0, 0.0358937, 0, 1, 0, -0.0358937, 0, 0.99935555, -1.6645771, 1.0019028, -128.12611)
 
 [node name="demon" parent="." unique_id=1293444034 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.6023, 1.7960315, -19.671692)
-skeleton = NodePath("../CanvasLayer")
 main = NodePath("..")
 move_speed = 4.345
 
 [node name="demon2" parent="." unique_id=1275114503 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.73569, 1.7960315, -19.671692)
-skeleton = NodePath("../CanvasLayer")
 main = NodePath("..")
 move_speed = 4.345
 
 [node name="demon3" parent="." unique_id=2015861145 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.072884, 1.7960315, 46.08557)
-skeleton = NodePath("../CanvasLayer")
 main = NodePath("..")
 move_speed = 4.345
 
 [node name="demon4" parent="." unique_id=1934976001 node_paths=PackedStringArray("main") instance=ExtResource("4_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.072884, 1.7960315, -101.11632)
-skeleton = NodePath("../CanvasLayer")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7950268, 1.7960315, -118.52529)
 main = NodePath("..")
 move_speed = 4.345
 
 [node name="light" parent="." unique_id=976164297 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
 process_priority = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.150085, 17.115438, 6.5294456)
+layers = 1
 main = NodePath("..")
 
 [node name="light2" parent="." unique_id=817753787 node_paths=PackedStringArray("main") instance=ExtResource("4_aqk2v")]
@@ -390,15 +443,57 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.803394, 7.9217815, -169.55
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1419464158]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1466480087]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_aqk2v")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=841236600]
 mesh = SubResource("PlaneMesh_tlwt5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=290963525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D" unique_id=859597728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2058173906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1871045094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="MeshInstance3D" unique_id=715059821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1761530619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1364615178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, -200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="MeshInstance3D" unique_id=72912614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, -200)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
 
 [node name="temple2" parent="." unique_id=1739965148 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(0.8699515, 0, -0.49313733, 0, 1, 0, 0.49313733, 0, 0.8699515, -36.365593, 0, -64.46718)
@@ -422,6 +517,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -136.15883)
 emitting = false
 amount = 94
+visibility_aabb = AABB(-30.409279, -2.6360126, -29.41933, 60.0565, 40.747337, 61.815437)
 process_material = SubResource("ParticleProcessMaterial_7r4gi")
 draw_pass_1 = SubResource("SphereMesh_4mrxx")
 
@@ -431,6 +527,7 @@ emitting = false
 amount = 100
 one_shot = true
 explosiveness = 0.7
+visibility_aabb = AABB(-42.940258, -1.2783751, -42.764915, 87.58946, 64.19605, 88.69195)
 process_material = SubResource("ParticleProcessMaterial_w7kh3")
 draw_pass_1 = SubResource("SphereMesh_q5onr")
 
@@ -448,7 +545,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 52.792404, 0)
 layers = 2
 amount = 110
 lifetime = 1.8
-visibility_aabb = AABB(-5.3512316, -60.838024, -5.1133804, 10.828357, 62.634815, 10.089706)
+visibility_aabb = AABB(-5.683174, -61.64507, -5.8377075, 11.324661, 63.411366, 11.511353)
 process_material = SubResource("ParticleProcessMaterial_4mrxx")
 draw_pass_1 = SubResource("CapsuleMesh_7r4gi")
 

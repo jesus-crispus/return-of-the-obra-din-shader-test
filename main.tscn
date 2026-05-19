@@ -2,22 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://bnnwlhl2uvwcl" path="res://main_menue.tscn" id="1_ig7tw"]
 
-[sub_resource type="GDScript" id="GDScript_ig7tw"]
-resource_name = "bob"
-script/source = "extends Node
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	RenderingServer.global_shader_parameter_set(\"sync_time\", float(Time.get_ticks_msec())/1000)
-"
-
 [node name="main" type="Node" unique_id=1455008664]
-script = SubResource("GDScript_ig7tw")
 
 [node name="main_menue" parent="." unique_id=2128508007 instance=ExtResource("1_ig7tw")]

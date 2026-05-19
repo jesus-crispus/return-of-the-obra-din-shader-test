@@ -5,6 +5,7 @@ extends OmniLight3D
 @export var curve_max_range : float
 @export var curve_minimum_range : float
 @export var distance_curve : Curve
+@export var speed : float
 
 # Called when the node enters the scene tree for the first time.
 var start_height : float
@@ -48,5 +49,5 @@ func _process(delta: float) -> void:
 	%mesh.scale = self.scale * sample_position
 	
 	position += Vector3(velocity.x,0,velocity.y)
-	velocity.x += randf_range(-0.1,0.1) * delta
-	velocity.y += randf_range(-0.1,0.1) * delta
+	velocity.x += randf_range(-speed,speed) * delta
+	velocity.y += randf_range(-speed,speed) * delta
