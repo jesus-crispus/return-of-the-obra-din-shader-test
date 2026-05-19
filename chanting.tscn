@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://csaio1ee1gjmj"]
+
+[ext_resource type="AudioStream" uid="uid://b64m08xqnstej" path="res://adio/ambient.mp3" id="1_f2jc3"]
+[ext_resource type="AudioStream" uid="uid://bthj7id6vugi" path="res://adio/chant3.mp3" id="1_xu4wu"]
+[ext_resource type="AudioStream" uid="uid://boiuayso7e18c" path="res://adio/brething.mp3" id="3_ki7wr"]
+
+[node name="chanting" type="Node3D" unique_id=753656074]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=185279650]
+stream = ExtResource("1_f2jc3")
+unit_size = 10.5
+pitch_scale = 0.75
+parameters/looping = true
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=322768882]
+stream = ExtResource("1_xu4wu")
+pitch_scale = 0.5
+parameters/looping = true
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="." unique_id=2096947371]
+stream = ExtResource("3_ki7wr")
+pitch_scale = 0.52
+parameters/looping = true

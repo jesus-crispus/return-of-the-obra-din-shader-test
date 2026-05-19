@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c7rfjlhv86dq1"]
+
+[ext_resource type="Script" uid="uid://b8r6ryvdf2kkr" path="res://item_pickup_spawn_location.gd" id="1_e80qi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e80qi"]
+albedo_color = Color(0, 1, 1, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_fshqx"]
+material = SubResource("StandardMaterial3D_e80qi")
+
+[node name="item_pickup_spawn_location" type="Node3D" unique_id=40928974]
+script = ExtResource("1_e80qi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=567100190]
+mesh = SubResource("SphereMesh_fshqx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1069055119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.194, 0)
+mesh = SubResource("SphereMesh_fshqx")

@@ -1,0 +1,4 @@
+[gd_resource type="Compositor" format=3 uid="uid://ckpqb0dsv3fk6"]
+
+[resource]
+compositor_effects = Array[CompositorEffect]([null])
